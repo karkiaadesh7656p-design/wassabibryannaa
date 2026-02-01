@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Georgia", serif;
+    background: #000;
+}
+
+/* ===== FIRST SCREEN BACKGROUND ===== */
+.bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+        url("https://images.unsplash.com/photo-1597848212624-9e9d9b6f9d33"),
+        url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+    background-size: cover, cover;
+    background-position: center, left;
+    filter: blur(6px) saturate(1.2);
+    transform: scale(1.1);
+    z-index: 0;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(180, 40, 80, 0.55),
+        rgba(90, 10, 25, 0.75)
+    );
+    z-index: 1;
+}
+
+.heart-glow {
+    position: fixed;
+    inset: -20%;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(255,180,200,0.25), transparent 40%),
+        radial-gradient(circle at 70% 60%, rgba(255,120,160,0.25), transparent 45%);
+    animation: glow 10s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+@keyframes glow {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+#question {
+    text-align: center;
+}
+
+h1, .subtitle, button {
+    position: relative;
+    z-index: 3;
+    color: #fff;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-top: 80px;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    color: #ffd9df;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+button {
+    font-size: 1.15rem;
+    padding: 15px 38px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #b3132b, #7b0f1d);
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    transition: 0.3s;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#yesBtn { left: 32%; top: 60%; }
+#noBtn  { left: 55%; top: 60%; background: #4a0f14; }
+
+/* ===== FALLING HEARTS ===== */
+.heart {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 2;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== SECOND SCREEN ===== */
+#gallery {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #7b0f1d;
+    overflow-y: auto;
+    padding: 30px 15px;
+    text-align: center;
+    z-index: 5;
+}
+
+.message {
+    max-width: 520px;
+    margin: 20px auto;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    background: rgba(255,255,255,0.95);
+    padding: 22px;
+    border-radius: 18px;
+    color: #4a0f14;
+}
+
+.photo {
+    width: 90%;
+    max-width: 420px;
+    margin: 20px auto;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+<div class="bg"></div>
+<div class="overlay"></div>
+<div class="heart-glow"></div>
+
+<div id="question">
+    <h1>Would you like to be my Valentine for unlimited times?</h1>
+    <div class="subtitle">try to press no.</div>
+
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<!-- SECOND SCREEN -->
+<div id="gallery">
+    <h1>🌹</h1>
+    <div class="message">i want more memories with you.</div>
+
+    <img src="photo1.jpg" class="photo">
+    <img src="photo2.jpg" class="photo">
+    <img src="photo3.jpg" class="photo">
+     <img src="photo4.jpg" class="photo">
+      <img src="photo5.jpg" class="photo">
+    <img src="photo6.jpg" class="photo">
+    <img src="photo7.jpg" class="photo">
+     <img src="photo8.jpg" class="photo">
+      <img src="photo9.jpg" class="photo">
+</div>
+
+<script>
+/* No button逃跑 😄 */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 140) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+});
+
+/* Yes button */
+document.getElementById("yesBtn").onclick = () => {
+    document.getElementById("question").style.display = "none";
+    document.querySelector(".bg").style.display = "none";
+    document.querySelector(".overlay").style.display = "none";
+    document.querySelector(".heart-glow").style.display = "none";
+    document.getElementById("gallery").style.display = "block";
+};
+
+/* Falling hearts (NOT images) */
+const hearts = ["❤️","💖","💕","💘","♥"];
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 16) + "px";
+    heart.style.opacity = Math.random();
+    heart.style.animationDuration = (Math.random() * 4 + 6) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}, 300);
+</script>
+
+</body>
+</html>
+
+
+
+
